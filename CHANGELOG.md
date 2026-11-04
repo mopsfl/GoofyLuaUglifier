@@ -1,3 +1,6 @@
+## 04.11.2026
+- `Obfuscate` & `Virtualize` methods are now available again
+
 ## 02.10.2026
 - improved `Booleans` method:
   - added more possible expressions
