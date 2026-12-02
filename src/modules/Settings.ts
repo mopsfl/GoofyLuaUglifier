@@ -162,6 +162,10 @@ export default class Settings {
 
     defaultSettings: UglifierSettings = {
         minify_output: false,
+        controlflow_state: 0,
+        controlflow_opaque: true,
+        controlflow_fake: 2,
+        string_anti_tamper: false,
         remove_type_annotations: false,
         number_transform_offset: 999999,
         vm_watermark: "GLU",
@@ -174,7 +178,11 @@ export default class Settings {
         { name: "Remove Type Annotations", id: "remove_type_annotations", type: "checkbox", description: "Automatically removes all LuaU type annotations to prevent syntax errors." },
         { name: "Number Transform Offset", id: "number_transform_offset", type: "number", description: "Maximum random offset applied when transforming numbers." },
         { name: "VM Watermark", id: "vm_watermark", type: "text", description: "The watermark which is placed infront of the VM Bytecode." },
-        { name: "Dropdown", id: "test3", type: "dropdown", description: "test", values: ["value1", "value2"] },
+        { name: "Control Flow State Type", id: "controlflow_state", type: "dropdown", description: "How flattened control-flow states are labeled.", values: ["number", "string", "opaque", "table", "tuple", "mixed"] },
+        { name: "Control Flow Opaque", id: "controlflow_opaque", type: "checkbox", description: "Wraps each block in an always-true condition to look branch-heavy without changing behavior." },
+        { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
+        { name: "String Anti-Tamper", id: "string_anti_tamper", type: "checkbox", description: "Decryption yields garbage if Lua's string functions are hooked to steal text. <b>Roblox only</b>" },
+        //{ name: "Dropdown", id: "test3", type: "dropdown", description: "test", values: ["value1", "value2"] },
         { name: "Hide Output Console (Soon)", id: "hide_console", type: "checkbox", description: "Hides the output console." },
     ]
 }
@@ -189,6 +197,10 @@ export type Setting = {
 
 export type UglifierSettings = {
     minify_output: boolean,
+    controlflow_state: number,
+    controlflow_opaque: boolean,
+    controlflow_fake: number,
+    string_anti_tamper: boolean,
     remove_type_annotations: boolean,
     number_transform_offset: number,
     vm_watermark: string,

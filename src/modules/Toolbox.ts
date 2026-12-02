@@ -130,17 +130,17 @@ export default {
 
     Buttons: {
         ["Quick Actions"]: [
-            { name: "Obfuscate", id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script with many GoofyLuaUglifier functions and the IronBrew2 VM." },
-            { name: "Virtualize", id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
+            { name: "Obfuscate", disabled: true, id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script with many GoofyLuaUglifier functions and the IronBrew2 VM." },
+            { name: "Virtualize", disabled: true, id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
             { name: "Minify", id: "minify", icon_id: "close_fullscreen", tooltip: "Minifies your script by renaming variables / globals and removing whitespaces." },
             { name: "Undo", id: "undo", icon_id: "undo", tooltip: "Undo the last change." },
         ],
         ["Universal Methods"]: [
             {
-                name: "Bytestrings",
+                name: "Encrypt Strings",
                 id: "bytestrings",
                 icon_id: "tag",
-                tooltip: `Encrypts string constants to encrypted byte strings.<br><br>Example:<br><code class="multiline">print("Hello")</code><br>&equals;<br><code class="multiline">print(dec("\\226\\207\\198\\198\\197", ...))</code>`
+                tooltip: `desc soon`
             },
             {
                 name: "Numbers",
@@ -216,13 +216,17 @@ export default {
             }
         ],
         ["Roblox Methods"]: [
-            { name: "Vector3 Numbers", id: "vector3numbers", icon_id: "looks_one", tooltip: `Converts numbers into a LuaU Vector3 based arithmetic expression.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">Vector3.new(...).Z + Vector3.new(...).Y - Vector3.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b><br><b>EXPERIMENTAL</b>` },
-            { name: "CFrame Numbers", id: "cframenumbers", icon_id: "looks_one", disabled: true },
+            { name: "Vector3 Numbers", id: "vector3numbers", icon_id: "looks_one", tooltip: `Converts numbers into a LuaU Vector3-based arithmetic expression.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">Vector3.new(...).Z + Vector3.new(...).Y - Vector3.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b><br><b>EXPERIMENTAL</b>` },
+            { name: "Vector2 Numbers", id: "vector2numbers", icon_id: "looks_one", tooltip: `Converts whole numbers into a LuaU Vector2-based arithmetic expression. The value is scattered across the X/Y components of 2-3 Vector2 reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">Vector2.new(...).X - Vector2.new(...).Y + Vector2.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b>` },
+            { name: "CFrame Numbers", id: "cframenumbers", icon_id: "looks_one", tooltip: `Converts whole numbers into a LuaU CFrame-based arithmetic expression. The value is scattered across the X/Y/Z position components of 2-3 CFrame reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">CFrame.new(...).Y + CFrame.new(...).Z - CFrame.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b>` },
+            { name: "UDim Numbers", id: "udimnumbers", icon_id: "looks_one", tooltip: `Converts integers into a LuaU UDim-based arithmetic expression using the integer .Offset component of 2-3 UDim reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">UDim.new(0, ...).Offset - UDim.new(0, ...).Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
+            { name: "UDim2 Numbers", id: "udim2numbers", icon_id: "looks_one", tooltip: `Converts integers into a LuaU UDim2-based arithmetic expression using the integer .X.Offset / .Y.Offset components of 2-3 UDim2 reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">UDim2.new(...).X.Offset + UDim2.new(...).Y.Offset - UDim2.new(...).X.Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
+            { name: "Data Type Numbers", id: "datatypenumbers", icon_id: "looks_one", tooltip: `Converts whole numbers into arithmetic expressions, picking a random datatype (Vector2, CFrame, UDim or UDim2) for each number so the output mixes types.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">CFrame.new(...).Z - Vector2.new(...).Y + UDim2.new(...).X.Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
         ],
         ["Experimental Methods"]: [
             { name: "Proxy Globals", id: "proxyglobals", icon_id: "public", tooltip: `Wraps all global variables in a local proxy environment.` },
             { name: "Nested Numbers", id: "nestednumbers", icon_id: "looks_one", tooltip: `Recursively wraps numbers in randomized equivalent expressions.<br>Just like <b>Numbers</b> method but cooler.` },
-            { name: "Control Flow", id: "controlflow", icon_id: "question_mark", tooltip: `no`, disabled: true },
+            { name: "Control Flow", id: "controlflow", icon_id: "question_mark", tooltip: `cff` },
         ],
         ["Custom Preset"]: [
             //{ name: "Create New", icon_id: "add", tooltip: "Create a new custom preset." }

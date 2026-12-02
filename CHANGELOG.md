@@ -1,3 +1,20 @@
+## 02.12.2026
+- added new experimental method `Control Flow` with currently 3 settings
+- completely revamped the `Encrypt Strings` method:
+  - per-string key from position + a per-build seed
+  - index-derived key (one pooled table for all strings)
+  - (_will add more settings for string encryption soon_)
+- more number transform methods (__roblox only!__):
+  - `Vector2Number`: `Vector2.new(v,n).X ± Vector2.new(…).Y`
+  - `CFrameNumber`: `CFrame.new(…).X ± CFrame.new(…).Z`
+  - `UDimNumber`: `UDim.new(0,v).Offset ± … (integers)`
+  - `UDim2Number`: `UDim2.new(…).X.Offset ± … (integers)`
+  - `DatatypeNumber`: random mix of all four, per literal
+  - _more soon..._
+- improved `Proxy Globals` method
+- some other things i forgot idk
+- improved backend security and performance
+
 ## 04.11.2026
 - `Obfuscate` & `Virtualize` methods are now available again
 
