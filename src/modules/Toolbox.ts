@@ -132,6 +132,7 @@ export default {
         ["Quick Actions"]: [
             { name: "Obfuscate", disabled: true, id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script with many GoofyLuaUglifier functions and the IronBrew2 VM." },
             { name: "Virtualize", disabled: true, id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
+            { name: "FloVM", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "My own custom VM. Still in work and doesnt support all expressions yet!" },
             { name: "Minify", id: "minify", icon_id: "close_fullscreen", tooltip: "Minifies your script by renaming variables / globals and removing whitespaces." },
             { name: "Undo", id: "undo", icon_id: "undo", tooltip: "Undo the last change." },
         ],

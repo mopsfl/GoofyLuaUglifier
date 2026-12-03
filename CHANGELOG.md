@@ -1,3 +1,12 @@
+## 03.12.2026
+- added my experimental custom VM `FloVM`
+  - this is NOT production ready or secure at all (yet). just a small project and i just wanna share it now (made this like 2 years ago already whoops)
+  - __it doesnt support all opcodes yet but most basic ones work__
+  - will continue on working on it again so expect some updates soon hehe
+  - idk why im even writing all this, nobodys reading this shit anyways ;-;
+  - bombaclat
+- some other small frontend changes/improvements
+
 ## 02.12.2026
 - added new experimental method `Control Flow` with currently 3 settings
 - completely revamped the `Encrypt Strings` method:

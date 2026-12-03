@@ -45,11 +45,14 @@ export default class Settings {
                 return
             }
 
-            element.find(".setting-name")
+            const settingNameElement = element.find(".setting-name")
                 .addClass("tooltipped")
                 .attr("tooltip-align", "right")
                 .attr("tooltip-content", setting.description)
-                .text(setting.name)
+
+            if (setting.tag && typeof (setting.tag) == "string") {
+                settingNameElement.html(`<span>${setting.name}</span><span class="setting-tag">${setting.tag}</span>`)
+            } else settingNameElement.text(setting.name)
 
             input.attr("id", setting.id)
             input.on(setting.type === "dropdown" ? "change" : "input", () => this.UpdateSetting(setting, input))
@@ -128,6 +131,12 @@ export default class Settings {
                     }
                 }
 
+                if (setting.min && value < setting.min) {
+                    value = setting.min
+                } else if (setting.max && value > setting.max) {
+                    value = setting.max
+                }
+
                 input.val(value);
                 break;
             case "dropdown":
@@ -175,15 +184,15 @@ export default class Settings {
 
     settingsList: Setting[] = [
         { name: "Minify Output", id: "minify_output", type: "checkbox", description: "Automatically minifies your code to make it as compact as possible." },
-        { name: "Remove Type Annotations", id: "remove_type_annotations", type: "checkbox", description: "Automatically removes all LuaU type annotations to prevent syntax errors." },
-        { name: "Number Transform Offset", id: "number_transform_offset", type: "number", description: "Maximum random offset applied when transforming numbers." },
-        { name: "VM Watermark", id: "vm_watermark", type: "text", description: "The watermark which is placed infront of the VM Bytecode." },
+        { name: "Remove Type Annotations", tag: "Experimental", id: "remove_type_annotations", type: "checkbox", description: "Automatically removes all LuaU type annotations to prevent syntax errors." },
+        { name: "Number Transform Offset", id: "number_transform_offset", min: 0, max: 9.99999999e+8, type: "number", description: "Maximum random offset applied when transforming numbers." },
+        //{ name: "VM Watermark", id: "vm_watermark", type: "text", description: "The watermark which is placed infront of the VM Bytecode." },
         { name: "Control Flow State Type", id: "controlflow_state", type: "dropdown", description: "How flattened control-flow states are labeled.", values: ["number", "string", "opaque", "table", "tuple", "mixed"] },
         { name: "Control Flow Opaque", id: "controlflow_opaque", type: "checkbox", description: "Wraps each block in an always-true condition to look branch-heavy without changing behavior." },
-        { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
-        { name: "String Anti-Tamper", id: "string_anti_tamper", type: "checkbox", description: "Decryption yields garbage if Lua's string functions are hooked to steal text. <b>Roblox only</b>" },
+        { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", min: 0, max: 8, description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
+        { name: "String Anti-Tamper", tag: "Roblox Only", id: "string_anti_tamper", type: "checkbox", description: "Decryption yields garbage if Lua's string functions are hooked to steal text. <b>Roblox only</b>" },
         //{ name: "Dropdown", id: "test3", type: "dropdown", description: "test", values: ["value1", "value2"] },
-        { name: "Hide Output Console (Soon)", id: "hide_console", type: "checkbox", description: "Hides the output console." },
+        //{ name: "Hide Output Console (Soon)", id: "hide_console", type: "checkbox", description: "Hides the output console." },
     ]
 }
 
@@ -193,6 +202,9 @@ export type Setting = {
     description: string
     type: "text" | "number" | "checkbox" | "dropdown",
     values?: string[],
+    tag?: string,
+    min?: number,
+    max?: number,
 }
 
 export type UglifierSettings = {

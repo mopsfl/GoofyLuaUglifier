@@ -903,6 +903,16 @@ main {
     }
 }
 
+/* SETTING TAG */
+
+.setting-tag {
+    background-color: var(--redText);
+    padding: 1px 3px;
+    border-radius: 3px;
+    margin-left: 5px;
+    font-size: .75em;
+}
+
 /* ROUND BUTTON */
 
 .round-button {
