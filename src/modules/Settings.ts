@@ -175,6 +175,7 @@ export default class Settings {
         controlflow_opaque: true,
         controlflow_fake: 2,
         string_anti_tamper: false,
+        flovm_encoding: 0,
         remove_type_annotations: false,
         number_transform_offset: 999999,
         vm_watermark: "GLU",
@@ -191,6 +192,7 @@ export default class Settings {
         { name: "Control Flow Opaque", id: "controlflow_opaque", type: "checkbox", description: "Wraps each block in an always-true condition to look branch-heavy without changing behavior." },
         { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", min: 0, max: 8, description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
         { name: "String Anti-Tamper", tag: "Roblox Only", id: "string_anti_tamper", type: "checkbox", description: "Decryption yields garbage if Lua's string functions are hooked to steal text. <b>Roblox only</b>" },
+        { name: "FloVM Encoding Type", id: "flovm_encoding", type: "dropdown", description: "Type of the FloVM chunk encoding.", values: ["base64", "hex", "emoji", "numbers", "words", "binary", "octal", "base32", "decimal", "signed"] },
         //{ name: "Dropdown", id: "test3", type: "dropdown", description: "test", values: ["value1", "value2"] },
         //{ name: "Hide Output Console (Soon)", id: "hide_console", type: "checkbox", description: "Hides the output console." },
     ]
@@ -213,6 +215,7 @@ export type UglifierSettings = {
     controlflow_opaque: boolean,
     controlflow_fake: number,
     string_anti_tamper: boolean,
+    flovm_encoding: number,
     remove_type_annotations: boolean,
     number_transform_offset: number,
     vm_watermark: string,

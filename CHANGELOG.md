@@ -5,6 +5,10 @@
   - will continue on working on it again so expect some updates soon hehe
   - idk why im even writing all this, nobodys reading this shit anyways ;-;
   - bombaclat
+- added back `Obfuscate` method
+  - now using my custom vm (flovm)
+  - and some more improved obfuscation methods applied (cff, ...)
+- added `Copy` & `Clear` quick action
 - some other small frontend changes/improvements
 
 ## 02.12.2026

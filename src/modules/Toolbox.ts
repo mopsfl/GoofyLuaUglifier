@@ -40,6 +40,21 @@ export default {
                     if (!this.canCallFunction || !func.id) return
                     this.canCallFunction = false
 
+                    if (func.id == "copy") {
+                        navigator.clipboard.writeText(Editor.GetValue()).then(() => {
+                            Console.log(`successfully copied code to your clipboard!`)
+                        })
+
+                        this.canCallFunction = true
+                        return
+                    } else if (func.id == "clear") {
+                        Editor.Clear()
+                        Console.log(`successfully cleared!`)
+
+                        this.canCallFunction = true
+                        return
+                    }
+
                     Console.log(`applying function '${func.id}'...`)
                     Editor.ToggleReadOnly(true)
                     Editor.ToggleBlur(true)
@@ -60,7 +75,6 @@ export default {
                         this.toolboxCategories.removeClass("disabled")
                     })
                 })
-
             })
 
             toolboxCategoryElement.appendTo(this.toolboxCategories)
@@ -130,10 +144,12 @@ export default {
 
     Buttons: {
         ["Quick Actions"]: [
-            { name: "Obfuscate", disabled: true, id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script with many GoofyLuaUglifier functions and the IronBrew2 VM." },
+            { name: "Obfuscate", disabled: false, id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script." },
             { name: "Virtualize", disabled: true, id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
-            { name: "FloVM", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "My own custom VM. Still in work and doesnt support all expressions yet!" },
+            { name: "FloVM", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "Virtualize your code with my own custom VM. Still in work and doesnt support all opcodes yet!" },
             { name: "Minify", id: "minify", icon_id: "close_fullscreen", tooltip: "Minifies your script by renaming variables / globals and removing whitespaces." },
+            { name: "Copy", id: "copy", icon_id: "content_copy", tooltip: "Copy the current code to your clipboard." },
+            { name: "Clear", id: "clear", icon_id: "delete", tooltip: "Clears the code editor content." },
             { name: "Undo", id: "undo", icon_id: "undo", tooltip: "Undo the last change." },
         ],
         ["Universal Methods"]: [
