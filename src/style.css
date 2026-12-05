@@ -734,6 +734,40 @@ main {
     opacity: 0;
 }
 
+/* CREATE PRESET MODAL */
+
+#create-preset-modal {
+    height: 25em;
+    width: 50em;
+    top: 25%;
+}
+
+#create-preset-modal>.modal-content {
+    display: flex;
+
+}
+
+#create-preset-modal>.modal-content>.method-list {
+    height: fit-content;
+    width: 50%;
+    border-right: solid 1px var(--activeBtn);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#create-preset-modal>.modal-content>.preset-chain-list {
+    height: 100%;
+    width: 50%;
+}
+
+.method-list>.method {
+    background-color: var(--primaryBg);
+    padding: 15px;
+    margin-right: 5px;
+    border-radius: 3px;
+}
+
 /* SETTINGS */
 
 #settings-modal>.modal-content {
@@ -747,6 +781,17 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.setting.setting-header {
+    justify-content: left;
+    padding: .5em 0 .25em;
+    border-bottom: solid 1px var(--borderSecondary);
+    font-size: 0.9em;
+}
+
+.setting.setting-header>.setting-name {
+    color: var(--grayText);
 }
 
 .setting>label,

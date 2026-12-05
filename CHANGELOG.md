@@ -1,3 +1,20 @@
+## 05.12.2026
+- __improved flovm__:
+  - proper function closures
+    - virtualized funcs are now genuine lua funcs instead of callable tables
+  - optimized function calls
+    - js removed unnecessary metatable handling and dead exec brahnches from some opcodes
+  - binary number consts
+    - numbers are now sored as xor encrypted bytes
+  - and some other stuff i forgot idk
+  - added more settings:
+    - virtualization layers __(not recommended to use lol, just experimental thing)__
+    - opcode alias limit
+    - junk code injection
+    - mangle identifiers
+    - instruction layout randomization
+- added categories to settings to make it more organized
+
 ## 03.12.2026
 - added my experimental custom VM `FloVM`
   - this is NOT production ready or secure at all (yet). just a small project and i just wanna share it now (made this like 2 years ago already whoops)

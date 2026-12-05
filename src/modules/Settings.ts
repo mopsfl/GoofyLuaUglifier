@@ -35,6 +35,19 @@ export default class Settings {
 
         this.settingsList.forEach(setting => {
             const element = this.settingTemplateElement.contents().clone()
+            if (setting.type == "header") {
+                element.children(`:not(.setting-name)`).remove()
+                element.addClass("setting-header")
+                    .appendTo(this.settingsContent)
+
+                const settingNameElement = element.find(".setting-name")
+                    .addClass("tooltipped")
+                    .attr("tooltip-align", "right")
+                    .attr("tooltip-content", setting.description)
+                    .text(setting.name)
+                return
+            }
+
             element.children(`:not(#${setting.type === "number" ? "text" : setting.type}, .setting-name)`).remove()
 
             const input = element.find<HTMLInputElement>(".settinginput")
@@ -180,29 +193,40 @@ export default class Settings {
         number_transform_offset: 999999,
         vm_watermark: "GLU",
         hide_console: false,
-        test3: 0,
+        flovm_layers: 0,
+        flovm_aliasmax: 4,
+        flovm_junk: true,
+        flovm_mangle: true,
+        flovm_fieldpermute: true,
     }
 
     settingsList: Setting[] = [
+        { name: "Output & Compatibility", type: "header" },
         { name: "Minify Output", id: "minify_output", type: "checkbox", description: "Automatically minifies your code to make it as compact as possible." },
         { name: "Remove Type Annotations", tag: "Experimental", id: "remove_type_annotations", type: "checkbox", description: "Automatically removes all LuaU type annotations to prevent syntax errors." },
+        { name: "Code Transformations", type: "header" },
         { name: "Number Transform Offset", id: "number_transform_offset", min: 0, max: 9.99999999e+8, type: "number", description: "Maximum random offset applied when transforming numbers." },
-        //{ name: "VM Watermark", id: "vm_watermark", type: "text", description: "The watermark which is placed infront of the VM Bytecode." },
+        { name: "Control Flow Obfuscation", type: "header" },
         { name: "Control Flow State Type", id: "controlflow_state", type: "dropdown", description: "How flattened control-flow states are labeled.", values: ["number", "string", "opaque", "table", "tuple", "mixed"] },
         { name: "Control Flow Opaque", id: "controlflow_opaque", type: "checkbox", description: "Wraps each block in an always-true condition to look branch-heavy without changing behavior." },
         { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", min: 0, max: 8, description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
+        { name: "String Protection", type: "header" },
         { name: "String Anti-Tamper", tag: "Roblox Only", id: "string_anti_tamper", type: "checkbox", description: "Decryption yields garbage if Lua's string functions are hooked to steal text. <b>Roblox only</b>" },
-        { name: "FloVM Encoding Type", id: "flovm_encoding", type: "dropdown", description: "Type of the FloVM chunk encoding.", values: ["base64", "hex", "emoji", "numbers", "words", "binary", "octal", "base32", "decimal", "signed"] },
-        //{ name: "Dropdown", id: "test3", type: "dropdown", description: "test", values: ["value1", "value2"] },
-        //{ name: "Hide Output Console (Soon)", id: "hide_console", type: "checkbox", description: "Hides the output console." },
+        { name: "Virtualization / FloVM", type: "header" },
+        { name: "Bytecode Encoding", id: "flovm_encoding", type: "dropdown", description: "Encoding format used to serialize the bytecode chunk.", values: ["base64", "hex", "emoji", "numbers", "words", "binary", "octal", "base32", "decimal", "signed"] },
+        { name: "Virtualization Depth / Layers", tag: "Experimental", id: "flovm_layers", type: "number", min: 1, max: 3, description: "Number of additional virtualization layers applied to the output. <br/><b>WARNING:</b> Each layer significantly increases execution overhead (~10–50x) and output size (~3x)." },
+        { name: "Opcode Alias Limit", id: "flovm_aliasmax", type: "number", min: 1, max: 10, description: "Maximum number of custom aliases assigned per opcode. Higher values increase dispatch complexity and output size." },
+        { name: "Junk Code Injection", id: "flovm_junk", type: "checkbox", description: "Inject opaque predicates and dead bytecode instructions to complicate static analysis." },
+        { name: "Mangle Identifiers", id: "flovm_mangle", type: "checkbox", description: "Replace internal identifiers with randomized, opaque names." },
+        { name: "Instruction Layout Randomization", id: "flovm_fieldpermute", type: "checkbox", description: "Randomize instruction field ordering for each build." },
     ]
 }
 
 export type Setting = {
     name: string
-    id: string
-    description: string
-    type: "text" | "number" | "checkbox" | "dropdown",
+    id?: string
+    description?: string
+    type: "text" | "number" | "checkbox" | "dropdown" | "header",
     values?: string[],
     tag?: string,
     min?: number,
@@ -220,5 +244,9 @@ export type UglifierSettings = {
     number_transform_offset: number,
     vm_watermark: string,
     hide_console: boolean,
-    test3: number,
+    flovm_layers: number,
+    flovm_aliasmax: number,
+    flovm_junk: boolean,
+    flovm_mangle: boolean,
+    flovm_fieldpermute: boolean,
 }

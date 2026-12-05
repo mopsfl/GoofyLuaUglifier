@@ -38,22 +38,22 @@ export default {
 
                 functionButton.on("click", () => {
                     if (!this.canCallFunction || !func.id) return
-                    this.canCallFunction = false
 
                     if (func.id == "copy") {
                         navigator.clipboard.writeText(Editor.GetValue()).then(() => {
                             Console.log(`successfully copied code to your clipboard!`)
                         })
-
-                        this.canCallFunction = true
                         return
                     } else if (func.id == "clear") {
                         Editor.Clear()
                         Console.log(`successfully cleared!`)
-
-                        this.canCallFunction = true
+                        return
+                    } else if (func.id == "preset_create") {
+                        Console.log("create preset");
                         return
                     }
+
+                    this.canCallFunction = false
 
                     Console.log(`applying function '${func.id}'...`)
                     Editor.ToggleReadOnly(true)
@@ -246,8 +246,8 @@ export default {
             { name: "Control Flow", id: "controlflow", icon_id: "question_mark", tooltip: `cff` },
         ],
         ["Custom Preset"]: [
-            //{ name: "Create New", icon_id: "add", tooltip: "Create a new custom preset." }
-            { name: "Comming Soon", disabled: true, tooltip: "Create a new custom preset." }
+            { name: "Comming Soon", disabled: true, id: "preset_create", icon_id: "add", tooltip: "Create a new custom preset." }
+            //{ name: "Create New", id: "preset_create", icon_id: "add", tooltip: "Create a new custom preset." }
         ]
     },
 }
