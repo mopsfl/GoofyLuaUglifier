@@ -51,6 +51,9 @@ export default {
                     } else if (func.id == "preset_create") {
                         Console.log("create preset");
                         return
+                    } else if (func.id == "download") {
+                        Utils.DownloadContent(Editor.GetValue())
+                        return
                     }
 
                     this.canCallFunction = false
@@ -149,16 +152,27 @@ export default {
             { name: "FloVM", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "Virtualize your code with my own custom VM. Still in work and doesnt support all opcodes yet!" },
             { name: "Minify", id: "minify", icon_id: "close_fullscreen", tooltip: "Minifies your script by renaming variables / globals and removing whitespaces." },
             { name: "Copy", id: "copy", icon_id: "content_copy", tooltip: "Copy the current code to your clipboard." },
+            { name: "Download", id: "download", icon_id: "download", tooltip: "Download the current code to a file." },
             { name: "Clear", id: "clear", icon_id: "delete", tooltip: "Clears the code editor content." },
             { name: "Undo", id: "undo", icon_id: "undo", tooltip: "Undo the last change." },
         ],
-        ["Universal Methods"]: [
+        ["Strings"]: [
             {
                 name: "Encrypt Strings",
                 id: "bytestrings",
                 icon_id: "tag",
-                tooltip: `desc soon`
+                tooltip: `Encrypts every string literal into bytes that are decoded at runtime, so no readable text ships in the output.<br><br>Example:<br><code class="multiline">"hello"</code><br>&equals;<br><code class="multiline">_dbs("\\x9f\\x3a\\x7c\\x01\\xd8", ...)</code>`
             },
+        ],
+        ["Booleans"]: [
+            {
+                name: "Booleans",
+                id: "transformbooleans",
+                icon_id: "check_box",
+                tooltip: "Transforms all booleans into binary expressions.<br><br>e.g. <code>false</code> &equals; <code>100 < ( 100 - 5 )</code>"
+            },
+        ],
+        ["Numbers"]: [
             {
                 name: "Numbers",
                 id: "transformnums",
@@ -166,10 +180,16 @@ export default {
                 tooltip: "Transforms numbers into binary expression.<br><br>Example:<br><code>100</code> &equals; <code>(369 - 169) / 2</code>"
             },
             {
+                name: "Nested Numbers",
+                id: "nestednumbers",
+                icon_id: "looks_one",
+                tooltip: `Recursively wraps numbers in randomized equivalent expressions.<br>Just like <b>Numbers</b> method but cooler.`
+            },
+            {
                 name: "Number Combine",
                 id: "numbercombine",
                 icon_id: "merge_type",
-                tooltip: "Combines all numeric literals into a single local declaration and then uses that and makes <code>x-y</code> thin something idk."
+                tooltip: "Combines all numeric literals into a single local declaration and then uses that and makes <code>x-y</code> thing something idk."
             },
             {
                 name: "NonSense Numbers",
@@ -177,17 +197,19 @@ export default {
                 icon_id: "question_mark",
                 tooltip: `Turns numbers into non sense string length unary operators.<br><br>Example: <code class='multiline'>a = 69<br>b = 169</code> &equals; <code class='multiline'>a = #"{笐鲧変®[*ä闶譕栃 ..."<br>b = #"侔$ä觢譕癉-|>譲偣 ..." + 69</code><br><br><b>Note:</b> By default, numbers greater than <code>100</code> will get truncated and the missing numbers will be added with <code>#"..." + x</code><br><small>This limit can be changed in the settings!</small>`
             },
-            {
-                name: "Booleans",
-                id: "transformbooleans",
-                icon_id: "check_box",
-                tooltip: "Transforms all booleans into binary expressions.<br><br>e.g. <code>false</code> &equals; <code>100 < ( 100 - 5 )</code>"
-            },
+        ],
+        ["Identifiers & Scope"]: [
             {
                 name: "Functions",
                 id: "functiontransform",
                 icon_id: "functions",
                 tooltip: `Puts all functions into a table and gets defined by an <code>IndexExpression</code>, to hide its name.<br><br>Example: <code class="multiline">function x()<br>&nbsp;&nbsp;print("69") end<br>x()</code>&equals;<br><code class="multiline">local a = {}<br>a["x"] = function()<br>&nbsp;&nbsp;print("69")<br>end<br><br>a["x"]()</code>`
+            },
+            {
+                name: "AnononymDecls",
+                id: "anonymousdeclarations",
+                icon_id: "functions",
+                tooltip: "Transforms and anonymizes function declarations by using string-based keys and table lookups.<br><br>Example:<br><code class='multiline'>function x.y(a, b)<br>&nbsp;&nbsp;return a,b<br>end</code> &equals; <code class='multiline'>x['y'] = function(self, a, b)<br>&nbsp;&nbsp;return self,a,b<br>end</code><br><br><b>EXPERIMENTAL</b> - Might break the script"
             },
             {
                 name: "Table Lookup",
@@ -202,17 +224,33 @@ export default {
                 tooltip: `Makes all global variables get called by <code>_G</code><br><br>Example:<br><code class="multiline">string.rep("x", 5)</code><br>&equals;<br><code class="multiline">_G["string"]["rep"]("x", 5)</code><br><br><b>NOTE:</b> Might break the script. It's a complex transformation and some cases are not being handled/transformed correctly yet!`
             },
             {
-                name: "AnononymDecls",
-                id: "anonymousdeclarations",
-                icon_id: "functions",
-                tooltip: "Transforms and anonymizes function declarations by using string-based keys and table lookups.<br><br>Example:<br><code class='multiline'>function x.y(a, b)<br>&nbsp;&nbsp;return a,b<br>end</code> &equals; <code class='multiline'>x['y'] = function(self, a, b)<br>&nbsp;&nbsp;return self,a,b<br>end</code><br><br><b>EXPERIMENTAL</b> - Might break the script"
-            },
-            {
                 name: "GlobalsToLocals",
                 id: "globals_to_locals",
                 icon_id: "transform",
                 tooltip: "Turns all global usages into local declarations.<br><br>Example: <code  class='multiline'>print(math.random(1, 5))</code> <br>&equals;<br> <code class='multiline'>local _random = math.random<br>local _print = print<br><br>_print(_random(1, 5))</code><br><br><b>EXPERIMENTAL</b> - Might break the script"
             },
+            {
+                name: "Proxy Globals",
+                id: "proxyglobals",
+                icon_id: "public",
+                tooltip: `Wraps all global variables in a local proxy environment.`
+            },
+        ],
+        ["Control Flow"]: [
+            {
+                name: "Control Flow",
+                id: "controlflow",
+                icon_id: "question_mark",
+                tooltip: `Flattens control flow into a state machine dispatch loop thing, hiding the real execution order.`
+            },
+            {
+                name: "If Statements",
+                id: "ifstatement",
+                icon_id: "question_mark",
+                tooltip: `Rewrites if-statements, flips branches, splits and/or conditions and injects dead/junk branches.`
+            }
+        ],
+        ["Functions & Calls"]: [
             {
                 name: "CallReturn",
                 id: "callreturn",
@@ -220,30 +258,25 @@ export default {
                 tooltip: "Wraps all constants into a anonymous function call wich returns the constant value.<br><br>Example: <code class='multiline'>print(69)</code> &equals; <br><code class='multiline'>print((function()<br>&nbsp;&nbsp;return 69<br>end)())</code>"
             },
             {
-                name: "Remove LuaU Types",
-                id: "removeluautypes",
-                icon_id: "question_mark",
-                tooltip: "Removes all LuaU type declarations and annotations.<br><br>Example: <code class='multiline'>local a: number = nil<br>local b = nil :: number<br>local c: {} = {}</code> &equals; <code class='multiline'>local a = nil<br>local b = nil<br>local c = {}</code><br><br><b>EXPERIMENTAL</b> - This is not finished and might not work with complex type annotations! (especially return type annotations <code>-></code>)"
-            },
-            {
                 name: "Args To Vararg",
                 id: "argstovararg",
                 icon_id: "more_horiz",
                 tooltip: "Turns all arguments in a function to a vararg call statement.<br><br>Example: <code class='multiline'>function _func(a,b)<br>&nbsp;&nbsp;return a,b,c<br>end</code> &equals; <code class='multiline'>function _func(...)<br>&nbsp;&nbsp;return ({...})[1],({...})[2]<br>end</code><br><br><b>NOTE:</b> assignment statements will be ignored!<br><br><b>EXPERIMENTAL</b> - Might break the script"
-            }
+            },
         ],
-        ["Roblox Methods"]: [
+        ["Roblox / LuaU"]: [
             { name: "Vector3 Numbers", id: "vector3numbers", icon_id: "looks_one", tooltip: `Converts numbers into a LuaU Vector3-based arithmetic expression.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">Vector3.new(...).Z + Vector3.new(...).Y - Vector3.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b><br><b>EXPERIMENTAL</b>` },
             { name: "Vector2 Numbers", id: "vector2numbers", icon_id: "looks_one", tooltip: `Converts whole numbers into a LuaU Vector2-based arithmetic expression. The value is scattered across the X/Y components of 2-3 Vector2 reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">Vector2.new(...).X - Vector2.new(...).Y + Vector2.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b>` },
             { name: "CFrame Numbers", id: "cframenumbers", icon_id: "looks_one", tooltip: `Converts whole numbers into a LuaU CFrame-based arithmetic expression. The value is scattered across the X/Y/Z position components of 2-3 CFrame reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">CFrame.new(...).Y + CFrame.new(...).Z - CFrame.new(...).X</code><br><br><b>Only works with LuaU (Roblox)</b>` },
             { name: "UDim Numbers", id: "udimnumbers", icon_id: "looks_one", tooltip: `Converts integers into a LuaU UDim-based arithmetic expression using the integer .Offset component of 2-3 UDim reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">UDim.new(0, ...).Offset - UDim.new(0, ...).Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
             { name: "UDim2 Numbers", id: "udim2numbers", icon_id: "looks_one", tooltip: `Converts integers into a LuaU UDim2-based arithmetic expression using the integer .X.Offset / .Y.Offset components of 2-3 UDim2 reads.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">UDim2.new(...).X.Offset + UDim2.new(...).Y.Offset - UDim2.new(...).X.Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
             { name: "Data Type Numbers", id: "datatypenumbers", icon_id: "looks_one", tooltip: `Converts whole numbers into arithmetic expressions, picking a random datatype (Vector2, CFrame, UDim or UDim2) for each number so the output mixes types.<br><br>Example:<br><code class="multiline">100</code><br>&equals;<br><code class="multiline">CFrame.new(...).Z - Vector2.new(...).Y + UDim2.new(...).X.Offset</code><br><br><b>Only works with LuaU (Roblox)</b>` },
-        ],
-        ["Experimental Methods"]: [
-            { name: "Proxy Globals", id: "proxyglobals", icon_id: "public", tooltip: `Wraps all global variables in a local proxy environment.` },
-            { name: "Nested Numbers", id: "nestednumbers", icon_id: "looks_one", tooltip: `Recursively wraps numbers in randomized equivalent expressions.<br>Just like <b>Numbers</b> method but cooler.` },
-            { name: "Control Flow", id: "controlflow", icon_id: "question_mark", tooltip: `cff` },
+            {
+                name: "Remove LuaU Types",
+                id: "removeluautypes",
+                icon_id: "question_mark",
+                tooltip: "Removes all LuaU type declarations and annotations.<br><br>Example: <code class='multiline'>local a: number = nil<br>local b = nil :: number<br>local c: {} = {}</code> &equals; <code class='multiline'>local a = nil<br>local b = nil<br>local c = {}</code><br><br><b>EXPERIMENTAL</b> - This is not finished and might not work with complex type annotations! (especially return type annotations <code>-></code>)"
+            },
         ],
         ["Custom Preset"]: [
             { name: "Comming Soon", disabled: true, id: "preset_create", icon_id: "add", tooltip: "Create a new custom preset." }

@@ -18,14 +18,14 @@ export default {
     async Init() {
         const initTime = Date.now(),
             consoleDiv = $(".console"),
-            consoleResizeHandle = consoleDiv.find(".resize-handle")
+            consoleResizeHandle = consoleDiv.find(".resize-handle"),
+            accountLoginBtn = $(".account>.login-btn")
 
         this.endpoints.goofyLuaUglifierApi = location.hostname === "localhost" ? "http://localhost:6968/api/" : "https://goofyluauglifier.mopsfl.de/api/"
         this.endpoints.mopsflApi = location.hostname === "localhost" ? "http://localhost:6969/v1/" : "https://api.mopsfl.de/v1/"
 
         await this.UpdateCsfrToken()
         await this.FetchAccount()
-
 
         consoleResizeHandle.on("pointerdown", (e) => {
             e.preventDefault()
@@ -47,7 +47,36 @@ export default {
             document.addEventListener("pointerup", onPointerUp)
         })
 
+        if (this.account && this.account.user) {
+            accountLoginBtn.text("Logout")
+                .removeClass("green-text")
+                .addClass("red-text")
+            $(".account-username").text(this.account.user.username)
+            $(".account-avatar").attr("src", this.account.user.avatar)
+            console.log(this.account);
+        }
+
+        accountLoginBtn.on("click", () => {
+            accountLoginBtn.addClass("disabled")
+            if (this.account) {
+                fetch(`${this.endpoints.mopsflApi}oauth/account/logout`, { credentials: "include" }).then(res => {
+                    this.account = null
+                    accountLoginBtn.removeClass("disabled")
+                    accountLoginBtn.text("Login")
+                        .removeClass("red-text")
+                        .addClass("green-text")
+                    $(".account-username").text("Guest")
+                    $(".account-avatar").attr("src", "https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original")
+                })
+            } else location.replace(`${this.endpoints.mopsflApi}oauth/login/discord?r=${location.href}`)
+        })
+
         Console.log(`Welcome to GoofyLuaUglifier${this.account ? `, ${this.account.user.username}!` : "!"}`, "info")
+
+        if (!this.account) {
+            Console.log("Log in to unlock higher file size limits, access more obfuscation methods, custom presets and more! (login is in settings)", "warn")
+        }
+
         console.log(`Loaded Client (took ${Date.now() - initTime}ms).`)
     },
 

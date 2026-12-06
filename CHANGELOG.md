@@ -1,3 +1,17 @@
+## 06.12.2026
+- added new method `If Statements`
+- improved `flovm`
+  - fix table constructor register overflow
+  - harden the deserializer against greppable constant dumping
+    - randomized constant type tags
+    - rconst/kskip now dispatch through KT/SK handler tables
+    - mangle proto fields, upvalue box field thing and KT/SK tables
+  - some other things idk
+- added back login feature
+- re-organized the method categories
+- fixed that you cant type decimals in settings
+- added `Download` quick action to quickly download current output
+
 ## 05.12.2026
 - __improved flovm__:
   - proper function closures

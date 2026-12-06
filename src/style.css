@@ -768,6 +768,49 @@ main {
     border-radius: 3px;
 }
 
+/* ACCOUNT */
+
+.account {
+    display: flex;
+    align-items: center;
+}
+
+.account>.login-btn {
+    margin-left: 1em;
+    height: 2em;
+}
+
+.account-data {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin-left: .5em;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.account-data>.account-user>.account-username {
+    color: var(--primaryText);
+}
+
+.account-data>.account-user>.account-access {
+    background-color: var(--greenText);
+    padding: .1em .25em;
+    border-radius: 3px;
+    font-size: .7em;
+}
+
+.account-data>.account-id {
+    color: var(--grayText);
+    font-size: .75em;
+}
+
+.account-avatar {
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 2em;
+}
+
 /* SETTINGS */
 
 #settings-modal>.modal-content {
@@ -890,6 +933,8 @@ main {
     outline: none;
     transition: all 0.2s ease;
     cursor: text;
+    width: 5em;
+    text-align: right;
 }
 
 .setting-input#text input:hover,
