@@ -148,8 +148,8 @@ export default {
     Buttons: {
         ["Quick Actions"]: [
             { name: "Obfuscate", disabled: false, id: "obfuscate", icon_id: "draw", tooltip: "Obfuscates your script." },
-            { name: "Virtualize", disabled: true, id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
-            { name: "FloVM", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "Virtualize your code with my own custom VM. Still in work and doesnt support all opcodes yet!" },
+            //{ name: "Virtualize", disabled: true, id: "virtualize", icon_id: "inventory", tooltip: "Virtualizes your script using IronBrew2 VM.<br><br><br>This function is currently using the luaobfuscator.com API, so the process might take a few seconds." },
+            { name: "Virtualize", disabled: false, id: "flovirtualize", icon_id: "inventory", tooltip: "Virtualize your code with my own custom VM. Still in work and doesnt support all opcodes yet!" },
             { name: "Minify", id: "minify", icon_id: "close_fullscreen", tooltip: "Minifies your script by renaming variables / globals and removing whitespaces." },
             { name: "Copy", id: "copy", icon_id: "content_copy", tooltip: "Copy the current code to your clipboard." },
             { name: "Download", id: "download", icon_id: "download", tooltip: "Download the current code to a file." },
@@ -262,6 +262,12 @@ export default {
                 id: "argstovararg",
                 icon_id: "more_horiz",
                 tooltip: "Turns all arguments in a function to a vararg call statement.<br><br>Example: <code class='multiline'>function _func(a,b)<br>&nbsp;&nbsp;return a,b,c<br>end</code> &equals; <code class='multiline'>function _func(...)<br>&nbsp;&nbsp;return ({...})[1],({...})[2]<br>end</code><br><br><b>NOTE:</b> assignment statements will be ignored!<br><br><b>EXPERIMENTAL</b> - Might break the script"
+            },
+            {
+                name: "Meta Dispatch",
+                id: "metadispatch",
+                icon_id: "more_horiz",
+                tooltip: "Transforms function calls using metatable-based dispatch and decoy implementations to hide the original function logic."
             },
         ],
         ["Roblox / LuaU"]: [

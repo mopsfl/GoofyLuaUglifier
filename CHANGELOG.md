@@ -1,3 +1,22 @@
+## 12.12.2026
+- added new method `Meta Dispatch`
+- improved `Obfuscate` preset:
+  - removed `ByteEncrypt` from the chain (replaced with the built in vm string encryption)
+  - improved the preset in general
+- improved `ByteEncrypt` method:
+  - new setting `String Fragements`:
+    - split each string into 2-4 fragments, concatenated at the call site
+    - fixed NUL byte and broken method call precedence on the fragment concat
+    - decryption cache setting is now `false` by default
+- improved `flovm`:
+  - string constants now load as lazy {MK,thunk} wrappers (LOADK)
+  - removed the standalone RK & UW function
+    - now emitted inline at each use site (in the opcodes)
+  - added more variants for all opcodes
+  - added multiple variants for UW & RK calls
+  - also improved the deserializer to prevent other basic constant dumping methods (table.concat, string.char, ...)
+- some other small bug fixes
+
 ## 06.12.2026
 - added new method `If Statements`
 - improved `flovm`

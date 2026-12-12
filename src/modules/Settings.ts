@@ -79,7 +79,7 @@ export default class Settings {
                     input.val(this._data[setting.id])
                     break;
                 case "number":
-                    input.val(parseInt(this._data[setting.id]))
+                    input.val(parseFloat(this._data[setting.id]))
                     break;
                 case "dropdown":
                     setting.values?.forEach((value, index) => {
@@ -190,12 +190,15 @@ export default class Settings {
         { name: "Remove Type Annotations", tag: "Experimental", id: "remove_type_annotations", type: "checkbox", description: "Automatically removes all LuaU type annotations to prevent syntax errors." },
         { name: "Code Transformations", type: "header" },
         { name: "Number Transform Offset", id: "number_transform_offset", min: 0, max: 9.99999999e+8, type: "number", description: "Maximum random offset applied when transforming numbers." },
+        { name: "Meta Dispatch Decoys", id: "metadispatch_decoys", type: "number", min: 1, max: 4, description: "Maximum number of decoy dispatches." },
+        { name: "Call Return Chance", id: "callreturn_chance", type: "number", min: 0, max: 1, description: "Probability that each supported expression gets transformed." },
         { name: "Control Flow Obfuscation", type: "header" },
         { name: "Control Flow State Type", id: "controlflow_state", type: "dropdown", description: "How flattened control-flow states are labeled.", values: ["number", "string", "opaque", "table", "tuple", "mixed"] },
         { name: "Control Flow Opaque", id: "controlflow_opaque", type: "checkbox", description: "Wraps each block in an always-true condition to look branch-heavy without changing behavior." },
         { name: "Control Flow Fakes", id: "controlflow_fake", type: "number", min: 0, max: 8, description: "Number of decoy states that never actually run. <b>(0 disables, max 8)</b>." },
         { name: "String Encryption", type: "header" },
         { name: "String Decryption Cache", id: "string_cache", type: "checkbox", description: "Cache decrypted strings and reuse them to avoid redundant decryption." },
+        { name: "String Fragements", id: "string_fragment", type: "checkbox", description: "Splits strings into fragements." },
         { name: "String Deduplication", id: "string_dedupe", type: "checkbox", description: "Encrypt identical strings only once and reuse the same encrypted representation to reduce output size." },
         { name: "String Hook Protection", tag: "Roblox Only", id: "string_anti_tamper", type: "checkbox", description: "Detect hooked Lua string functions and prevent compromised decryption from exposing plaintext strings. <b>Roblox only</b>" },
         { name: "If-Statements", type: "header" },
@@ -234,15 +237,18 @@ export const defaultSettings = {
     flovm_fieldpermute: true,
     flovm_stringencryption: 0,
     string_anti_tamper: false,
-    string_cache: true,
+    string_cache: false,
     string_dedupe: false,
+    string_fragment: false,
     if_reverse: true,
     if_split: true,
     if_dead_branch: true,
     if_junk: true,
     if_loop_wrap: false,
     if_chance: 0.5,
-    if_or_body_max: 3
+    if_or_body_max: 3,
+    metadispatch_decoys: 1,
+    callreturn_chance: 0.5,
 }
 
 export type Setting = {
