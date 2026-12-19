@@ -1,3 +1,15 @@
+## 19.12.2026
+- improved `flovm`:
+  - improved tamper response (not just one fail flag & vm_fail() func)
+  - new setting `Mutate Bytecode`:
+    - splits integer constants into `LOADK+ADD` chains. just like the `Numbers` methods but at runtime
+    - fold resistant table round trip for integer LOADK
+  - new setting `Block Executors`:
+    - blocks the code from executing, when being run in a roblox executor enviroment 
+  - new setting `Only Executors`:
+    - blocks the code from executing, when not being run from a roblox executor
+- some other minor fixes & improvements
+
 ## 12.12.2026
 - added new method `Meta Dispatch`
 - improved `Obfuscate` preset:

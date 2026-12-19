@@ -217,6 +217,9 @@ export default class Settings {
         { name: "Junk Code Injection", id: "flovm_junk", type: "checkbox", description: "Inject opaque predicates and dead bytecode instructions to complicate static analysis." },
         { name: "Mangle Identifiers", id: "flovm_mangle", type: "checkbox", description: "Replace internal identifiers with randomized, opaque names." },
         { name: "Instruction Layout Randomization", id: "flovm_fieldpermute", type: "checkbox", description: "Randomize instruction field ordering for each build." },
+        { name: "Mutate Bytecode", id: "flovm_mutate", type: "checkbox", description: "Mutate the compiled bytecode before virtualizing." },
+        { name: "Block Executors", tag: "Roblox Only", id: "flovm_blockExecutors", type: "checkbox", description: "Script crashes if run inside an ROBLOX exploit executor." },
+        { name: "Executor Only", tag: "Roblox Only", id: "flovm_executorOnly", type: "checkbox", description: "Script only runs inside an ROBLOX exploit executor and crashes anywhere else." },
     ]
 }
 
@@ -236,6 +239,10 @@ export const defaultSettings = {
     flovm_mangle: true,
     flovm_fieldpermute: true,
     flovm_stringencryption: 0,
+    flovm_executorOnly: false,
+    flovm_blockExecutors: false,
+    flovm_spreadDecoders: true,
+    flovm_mutate: true,
     string_anti_tamper: false,
     string_cache: false,
     string_dedupe: false,
